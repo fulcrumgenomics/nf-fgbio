@@ -1,0 +1,16 @@
+[Header],,,,,,,,,,,
+IEMFileVersion,4,,,,,,,,,,
+Experiment Name,EXPID,,,,,,,,,,
+Date,01/01/2000,,,,,,,,,,
+Workflow,GenerateFASTQ,,,,,,,,,,
+,,,,,,,,,,,
+[Reads],,,,,,,,,,,
+151,,,,,,,,,,,
+151,,,,,,,,,,,
+,,,,,,,,,,,
+[Data],,,,,,,,,,,
+Lane,Sample_ID,Sample_Name,Sample_Plate,Sample_Well,I7_Index_ID,index,I5_Index_ID,index2,Sample_Project,Description
+1,20000101-EXPID-1,Sample_Name_1,,,I7_1,GATTACAACGT,I5_1,GATTACA,Sample_Project_1,Description_1
+1,20000101-EXPID-2,Sample_Name_2,,,I7_2,CATTACAACGT,I5_2,CATTACA,Sample_Project_2,Description_2
+2,20000101-EXPID-3,Sample_Name_3,,,I7_3,GATTACAACGT,I5_3,GATTACA,Sample_Project_3,Description_3
+2,20000101-EXPID-4,Sample_Name_4,,,I7_4,CATTACAACGT,I5_4,CATTACA,Sample_Project_4,Description_4
