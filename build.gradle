@@ -15,4 +15,17 @@ nextflowPlugin {
 
 dependencies {
     implementation 'com.fulcrumgenomics:fgbio_2.13:2.5.21'
+
+    constraints {
+        // Keep the Scala 2.13 runtime, compiler, and reflection library aligned.
+        implementation 'org.scala-lang:scala-library:2.13.18'
+        implementation 'org.scala-lang:scala-compiler:2.13.18'
+        implementation 'org.scala-lang:scala-reflect:2.13.18'
+
+        // Override vulnerable dependencies of fgbio, HTSJDK, and the Scala compiler.
+        implementation 'org.xerial.snappy:snappy-java:1.1.10.11'
+        implementation 'org.jline:jline:3.30.17'
+        implementation 'org.apache.commons:commons-compress:1.28.0'
+        implementation 'commons-io:commons-io:2.20.0'
+    }
 }
