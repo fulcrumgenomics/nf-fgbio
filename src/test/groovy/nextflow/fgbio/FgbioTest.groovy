@@ -117,6 +117,77 @@ class FgbioTest extends Dsl2Spec{
     }
 
 
+    def 'should return the read segments documented in the README' () {
+        when:
+            String SCRIPT = '''
+                include { readStructure } from 'plugin/nf-fgbio'
+                channel.of("12M138T", "4M3S12B100T").map { it -> readStructure(it).segments().toString() }
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            result.val == "Vector(12M, 138T)"
+            result.val == "Vector(4M, 3S, 12B, 100T)"
+            result.val == Channel.STOP
+    }
+
+    def 'should allow a variable length segment that is not the last segment' () {
+        when:
+            String SCRIPT = '''
+                include { readStructure } from 'plugin/nf-fgbio'
+                channel.of(readStructure('10M+T10B').segments().toString())
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            result.val == "Vector(10M, +T, 10B)"
+            result.val == Channel.STOP
+    }
+
+    def 'should throw an exception for a read structure with more than one variable length segment' () {
+        when:
+            String SCRIPT = '''
+                include { readStructure } from 'plugin/nf-fgbio'
+                channel.of(readStructure('+M+T'))
+            '''
+        and:
+            new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            thrown IllegalArgumentException
+    }
+
+    def 'should exclude skip segments when extracting bases unless asked to include them' () {
+        when:
+            String SCRIPT = '''
+                include { readStructure } from 'plugin/nf-fgbio'
+                def rs    = readStructure('4M3S12B+T')
+                def bases = 'AAAACCCGGGGGGGGGGGGTTTTTTTTTT'
+                def join  = { subs -> (0..<subs.size()).collect { i -> subs.apply(i).bases() }.join(',') }
+                channel.of(join(rs.extract(bases)), join(rs.extract(bases, true)))
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            result.val == "AAAA,GGGGGGGGGGGG,TTTTTTTTTT"
+            result.val == "AAAA,CCC,GGGGGGGGGGGG,TTTTTTTTTT"
+            result.val == Channel.STOP
+    }
+
+    def 'should restrict samples to a single lane when the lane option is given' () {
+        when:
+            String SCRIPT = '''
+                include { fromSampleSheet } from 'plugin/nf-fgbio'
+                Channel.fromSampleSheet("src/test/resources/samplesheet-with-lanes.csv", lane: 2)
+            '''
+        and:
+            def result = new MockScriptRunner([:]).setScript(SCRIPT).execute()
+        then:
+            result.val.sampleName == "Sample_Name_3"
+            result.val.sampleName == "Sample_Name_4"
+            result.val == Channel.STOP
+    }
+
+
     def 'should import the plugin and construct a channel of samples from a sample sheet' () {
         when:
             String SCRIPT = '''

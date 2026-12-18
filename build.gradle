@@ -2,7 +2,7 @@ plugins {
     id 'io.nextflow.nextflow-plugin' version '1.0.0-beta.10'
 }
 
-version = '1.0.3'
+version = '2.0.1'
 
 nextflowPlugin {
     nextflowVersion = '24.10.0'
@@ -14,7 +14,7 @@ nextflowPlugin {
 }
 
 dependencies {
-    implementation 'com.fulcrumgenomics:fgbio_2.13:2.5.21'
+    implementation 'com.fulcrumgenomics:fgbio_2.13:4.1.1'
 
     constraints {
         // Keep the Scala 2.13 runtime, compiler, and reflection library aligned.
@@ -22,14 +22,12 @@ dependencies {
         implementation 'org.scala-lang:scala-compiler:2.13.18'
         implementation 'org.scala-lang:scala-reflect:2.13.18'
 
-        // Override vulnerable dependencies of fgbio, HTSJDK, and the Scala compiler.
-        implementation 'org.xerial.snappy:snappy-java:1.1.10.11'
+        // Transitive dependencies of fgbio with known CVEs; revisit these whenever fgbio is bumped.
+        implementation 'org.xerial.snappy:snappy-java:1.1.10.12'
         implementation 'org.jline:jline:3.30.17'
         implementation 'org.apache.commons:commons-compress:1.28.0'
+        implementation 'org.apache.commons:commons-lang3:3.22.0'
         implementation 'commons-io:commons-io:2.20.0'
-
-        // HTSJDK 4.0 replaced mjson. Keep fgbio 2.5.21 and its read-structure API.
-        implementation 'com.github.samtools:htsjdk:4.0.2'
         implementation 'org.json:json:20261213'
     }
 }
